@@ -46,12 +46,12 @@ speech or typing → text → closest known phrase → its target → open it �
 | 50–79, or a near-tie | "Did you mean …?" with the top 3 |
 | < 50 | "Sorry, I didn't get that" |
 
-**Some decisions and trade-offs** (full list with rejected options in [DECISIONS.md](DECISIONS.md)):
+**Some decisions and trade-offs** (full list with rejected options in [docs/DECISIONS.md](docs/DECISIONS.md)):
 
 - **Scorer picked by testing, not guessing:** four `rapidfuzz` scorers were compared on real inputs. `token_set_ratio` scored "open crm" 100 for *two different* CRM projects; `WRatio` scored "open the moon" 85 (enough to run a project). `token_sort_ratio` handled typos and word order with the clearest gap to the second-best match.
 - **Ask instead of guess:** running the wrong project is worse than asking once, so near-ties always become suggestions.
 - **Vosk over Whisper:** a fixed command list on a laptop CPU with no GPU — grammar-limited Vosk is fast, offline and accurate for that.
-- **Real bugs, documented:** e.g. the text-to-speech library silently skipped every sentence after the first (found by timing the calls: 3 s vs 0.15 s). See [BUGS.md](BUGS.md).
+- **Real bugs, documented:** e.g. the text-to-speech library silently skipped every sentence after the first (found by timing the calls: 3 s vs 0.15 s). See [docs/BUGS.md](docs/BUGS.md).
 
 ## Stack
 
@@ -120,8 +120,9 @@ voice-assistant/
     speech_out.py            speaking (pyttsx3)
   scripts/
     create_shortcut.ps1      Desktop shortcut
-  DECISIONS.md               design decisions: chosen, rejected, why
-  BUGS.md                    real bugs: symptom, cause, fix, lesson
+  docs/
+    DECISIONS.md             design decisions: chosen, rejected, why
+    BUGS.md                  real bugs: symptom, cause, fix, lesson
 ```
 
 ## How it was built
