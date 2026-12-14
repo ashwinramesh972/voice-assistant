@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environment
+.venv/
+
+# Personal commands (paths and project names); the repo ships commands.example.json
+config/commands.json
+
+# Speech models are large downloads (see README, Setup)
+models/
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db

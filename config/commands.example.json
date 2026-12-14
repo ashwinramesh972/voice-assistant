@@ -1,0 +1,44 @@
+[
+  {
+    "name": "My App",
+    "phrases": ["open my app", "start my app", "launch my app"],
+    "action": "run",
+    "target": "%USERPROFILE%\\Desktop\\dev-launcher\\my-app.bat"
+  },
+  {
+    "name": "Shop API",
+    "phrases": ["open shop api", "start shop api", "open shop backend"],
+    "action": "run",
+    "target": "%USERPROFILE%\\Desktop\\dev-launcher\\shop-api.bat"
+  },
+  {
+    "name": "CMS",
+    "phrases": ["open cms", "start cms", "open c m s"],
+    "action": "run",
+    "target": "%USERPROFILE%\\Desktop\\dev-launcher\\cms.bat"
+  },
+  {
+    "name": "Notepad",
+    "phrases": ["open notepad", "open notes"],
+    "action": "app",
+    "target": "notepad.exe"
+  },
+  {
+    "name": "Claude desktop",
+    "phrases": ["open claude", "open claude app", "open claude desktop"],
+    "action": "app",
+    "target": "shell:AppsFolder\\Claude_pzs8sxrjxfjjc!Claude"
+  },
+  {
+    "name": "Claude in browser",
+    "phrases": ["open claude in browser", "open claude website", "open claude dot ai"],
+    "action": "url",
+    "target": "https://claude.ai"
+  },
+  {
+    "name": "GitHub",
+    "phrases": ["open github", "open git hub"],
+    "action": "url",
+    "target": "https://github.com"
+  }
+]
