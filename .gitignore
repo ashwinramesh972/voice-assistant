@@ -8,6 +8,10 @@ __pycache__/
 # Personal commands (paths and project names); the repo ships commands.example.json
 config/commands.json
 
+# What the assistant remembers on this PC (learned phrases, wake word on/off)
+config/memory.json
+config/memory.tmp
+
 # Speech models are large downloads (see README, Setup)
 models/
 
@@ -15,3 +19,6 @@ models/
 .vscode/
 .idea/
 Thumbs.db
+
+# Voice check: recordings of your own voice
+recordings/

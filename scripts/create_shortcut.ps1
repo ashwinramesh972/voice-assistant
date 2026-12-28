@@ -1,9 +1,15 @@
-# Creates a "Voice Assistant" shortcut on the Desktop that starts the assistant
-# with the project's virtual environment. Run once from anywhere:
+# Creates a "Voice Assistant" shortcut on the Desktop that starts the assistant with the
+# project's virtual environment. pythonw.exe runs it without a console window.
+# Run once from anywhere:
 #   powershell -ExecutionPolicy Bypass -File scripts\create_shortcut.ps1
+#
+# With -StartWithWindows it also starts quietly every time you sign in. To undo that,
+# switch "Voice Assistant" off in Windows Settings > Apps > Startup.
+
+param([switch]$StartWithWindows)
 
 $project = Split-Path -Parent $PSScriptRoot
-$python = Join-Path $project ".venv\Scripts\python.exe"
+$python = Join-Path $project ".venv\Scripts\pythonw.exe"
 $mainPy = Join-Path $project "main.py"
 
 if (-not (Test-Path $python)) {
@@ -11,14 +17,19 @@ if (-not (Test-Path $python)) {
     exit 1
 }
 
-$desktop = [Environment]::GetFolderPath("Desktop")
-$shortcutPath = Join-Path $desktop "Voice Assistant.lnk"
+function New-AssistantShortcut([string]$Folder, [string]$Options) {
+    $path = Join-Path $Folder "Voice Assistant.lnk"
+    $shortcut = (New-Object -ComObject WScript.Shell).CreateShortcut($path)
+    $shortcut.TargetPath = $python
+    $shortcut.Arguments = "`"$mainPy`" $Options".Trim()
+    $shortcut.WorkingDirectory = $project
+    $shortcut.IconLocation = Join-Path $project "assets\ash.ico"
+    $shortcut.Description = "Start the voice assistant"
+    $shortcut.Save()
+    Write-Output "Shortcut created: $path"
+}
 
-$shell = New-Object -ComObject WScript.Shell
-$shortcut = $shell.CreateShortcut($shortcutPath)
-$shortcut.TargetPath = $python
-$shortcut.Arguments = "`"$mainPy`""
-$shortcut.Description = "Start the voice assistant"
-$shortcut.Save()
-
-Write-Output "Shortcut created: $shortcutPath"
+New-AssistantShortcut ([Environment]::GetFolderPath("Desktop"))
+if ($StartWithWindows) {
+    New-AssistantShortcut ([Environment]::GetFolderPath("Startup")) "--quiet"
+}

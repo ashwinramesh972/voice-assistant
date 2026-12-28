@@ -1,6 +1,7 @@
 """Opens a command's target: runs a script, starts an app, or opens a URL."""
 
 import os
+import subprocess
 import webbrowser
 
 
@@ -35,3 +36,16 @@ def run_action(action: str, target: str) -> None:
         return
 
     raise ActionError(f"Unknown action type: {action}")
+
+
+def run_and_wait(target: str, timeout: float) -> None:
+    """Run a script in its own console window and wait until it has finished."""
+    path = os.path.expandvars(target)
+    if not os.path.isfile(path):
+        raise ActionError(f"File not found: {path}")
+    try:
+        subprocess.run([path], timeout=timeout, creationflags=subprocess.CREATE_NEW_CONSOLE)
+    except subprocess.TimeoutExpired as exc:
+        raise ActionError(f"{os.path.basename(path)} did not finish within {timeout:.0f} seconds") from exc
+    except OSError as exc:
+        raise ActionError(f"Could not run {path}: {exc}") from exc

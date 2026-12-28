@@ -3,13 +3,20 @@
     "name": "My App",
     "phrases": ["open my app", "start my app", "launch my app"],
     "action": "run",
-    "target": "%USERPROFILE%\\Desktop\\dev-launcher\\my-app.bat"
+    "target": "%USERPROFILE%\\Desktop\\dev-launcher\\my-app.bat",
+    "services": [
+      {"name": "backend", "port": 5000, "folder": "%USERPROFILE%\\projects\\my-app"},
+      {"name": "frontend", "port": 3000, "folder": "%USERPROFILE%\\projects\\my-app\\frontend"}
+    ]
   },
   {
     "name": "Shop API",
     "phrases": ["open shop api", "start shop api", "open shop backend"],
     "action": "run",
-    "target": "%USERPROFILE%\\Desktop\\dev-launcher\\shop-api.bat"
+    "target": "%USERPROFILE%\\Desktop\\dev-launcher\\shop-api.bat",
+    "services": [
+      {"name": "backend", "port": 5000, "folder": "%USERPROFILE%\\projects\\shop-api"}
+    ]
   },
   {
     "name": "CMS",
@@ -25,13 +32,20 @@
   },
   {
     "name": "Claude desktop",
-    "phrases": ["open claude", "open claude app", "open claude desktop"],
+    "phrases": ["open claude", "start claude", "open claude app", "open claude desktop"],
     "action": "app",
     "target": "shell:AppsFolder\\Claude_pzs8sxrjxfjjc!Claude"
   },
   {
+    "name": "Claude dictation",
+    "phrases": ["start claude voice", "start claude voice command", "start claude voice typing", "open claude voice", "start claude dictation", "start dictation"],
+    "action": "app",
+    "target": "shell:AppsFolder\\Claude_pzs8sxrjxfjjc!Claude",
+    "press": {"program": "claude.exe", "button": "Dictate"}
+  },
+  {
     "name": "Claude in browser",
-    "phrases": ["open claude in browser", "open claude website", "open claude dot ai"],
+    "phrases": ["open claude in browser", "open claude website"],
     "action": "url",
     "target": "https://claude.ai"
   },
@@ -40,5 +54,13 @@
     "phrases": ["open github", "open git hub"],
     "action": "url",
     "target": "https://github.com"
+  },
+  {
+    "name": "Stop everything",
+    "phrases": ["stop everything", "stop every project", "close all projects", "close everything"],
+    "action": "run",
+    "target": "%USERPROFILE%\\Desktop\\dev-launcher\\stop-all.bat",
+    "confirm": true,
+    "stops_projects": true
   }
 ]
